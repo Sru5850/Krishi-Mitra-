@@ -1,0 +1,6 @@
+{% extends "base.html" %}{% block title %}Outlets | Krishi Mitra{% endblock %}{% block content %}
+<section class="page-heading"><span class="eyebrow">AGRICULTURAL DIRECTORY</span><h1>Find an agricultural outlet</h1><p>Search by outlet name, city, or product category.</p></section>
+<form class="searchbar" method="get"><input name="q" value="{{ q }}" placeholder="Search Bengaluru, seeds, outlet name..."><button class="button">Search</button></form>
+<p><a class="button secondary" href="{{ url_for('register_outlet') }}">+ Register an outlet</a></p>
+<section class="cards">{% for outlet in outlets %}<article class="card"><span class="tag">{{ outlet.city }}</span><h3>{{ outlet.name }}</h3><p>{{ outlet.address }}</p><p><b>Phone:</b> {{ outlet.phone }}</p><p><b>Products/services:</b> {{ outlet.products }}</p><a href="{{ url_for('enquiry') }}">Send an enquiry →</a></article>{% else %}<p>No matching outlets. Try another search.</p>{% endfor %}</section>
+<div class="disclaimer">Only outlet listings approved by the project administrator appear here. Confirm contact details independently before visiting or relying on a listing.</div>{% endblock %}

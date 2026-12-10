@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}Login | Krishi Mitra{% endblock %}
+{% block content %}
+<section class="page-heading">
+  <span class="eyebrow">WELCOME BACK</span>
+  <h1>Login to Krishi Mitra</h1>
+  <p>Use the mobile number registered with your account.</p>
+</section>
+<form class="form-card" method="post">
+  <label for="phone">Mobile number</label>
+  <input id="phone" type="tel" name="phone" inputmode="numeric" autocomplete="tel" pattern="[0-9+() -]{10,18}" maxlength="18" placeholder="Enter your mobile number" required>
+  <label for="password">Password</label>
+  <input id="password" type="password" name="password" autocomplete="current-password" placeholder="Enter your password" required>
+  <button class="button" type="submit">Login</button>
+  <p>New to Krishi Mitra? <a href="{{ url_for('register') }}">Create an account</a>.</p>
+</form>
+{% endblock %}

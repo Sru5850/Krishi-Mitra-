@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}Register | Krishi Mitra{% endblock %}
+{% block content %}
+<section class="page-heading"><span class="eyebrow">JOIN KRISHI MITRA</span><h1>Create your account</h1><p>Register as a farmer or outlet owner. Admin accounts are created privately by the administrator.</p></section>
+<form class="form-card" method="post">
+  <label for="name">Full name</label><input id="name" name="name" autocomplete="name" required>
+  <label for="phone">Mobile number</label><input id="phone" type="tel" name="phone" inputmode="numeric" autocomplete="tel" pattern="[0-9+() -]{10,18}" maxlength="18" placeholder="10-digit mobile number" required>
+  <label for="email">Email address (optional)</label><input id="email" type="email" name="email" autocomplete="email" placeholder="name@example.com">
+  <label for="password">Password (at least 8 characters)</label><input id="password" type="password" name="password" minlength="8" autocomplete="new-password" required>
+  <label for="role">Account type</label><select name="role" id="role" onchange="document.getElementById('outlet-fields').hidden=this.value!=='outlet_owner'"><option value="farmer">Farmer</option><option value="outlet_owner">Outlet Owner</option></select>
+  <div id="outlet-fields" hidden><h2>Outlet details</h2>
+    <label for="outlet_name">Outlet name</label><input id="outlet_name" name="outlet_name">
+    <label for="address">Full address</label><input id="address" name="address">
+    <label for="city">City</label><input id="city" name="city">
+    <label for="outlet_phone">Outlet contact number</label><input id="outlet_phone" name="outlet_phone" type="tel" inputmode="numeric">
+    <label for="products">Products or services</label><textarea id="products" name="products" rows="3"></textarea>
+    <p class="disclaimer">Your outlet listing remains pending until an administrator approves it.</p>
+  </div>
+  <button class="button" type="submit">Create account</button>
+  <p>Already registered? <a href="{{ url_for('login') }}">Login</a>.</p>
+</form>
+{% endblock %}

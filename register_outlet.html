@@ -1,0 +1,4 @@
+{% extends "base.html" %}{% block title %}Register Outlet | Krishi Mitra{% endblock %}{% block content %}
+<section class="page-heading"><span class="eyebrow">OUTLET DIRECTORY</span><h1>Register an outlet</h1><p>Add agricultural shop details to this demonstration directory.</p></section>
+<form class="form-card" method="post"><label>Outlet name</label><input name="name" required><label>Full address</label><input name="address" required><label>City</label><input name="city" required><label>Contact number</label><input name="phone" required><label>Products or services</label><textarea name="products" rows="3" required></textarea><button class="button">Save outlet</button></form>
+<div class="disclaimer">Demo only: submissions are added immediately and are not verified. Do not enter private personal information.</div>{% endblock %}

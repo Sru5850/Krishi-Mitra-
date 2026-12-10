@@ -1,0 +1,8 @@
+{% extends "base.html" %}{% block title %}Leaf Analysis Result | Krishi Mitra{% endblock %}{% block content %}
+<section class="page-heading"><span class="eyebrow">YOUR LEAF REPORT</span><h1>Analysis result</h1><p>Review the uploaded photo and the model output below.</p></section>
+<section class="result-layout"><div class="photo-panel"><img src="{{ image_url }}" alt="Uploaded plant leaf"><p class="photo-caption">Your uploaded image</p></div><div class="card result-card">
+{% if predictions %}<span class="status">✓ Model response received</span><h2>Possible matches</h2><p class="muted">Ranked by the model's output score:</p>
+<div class="prediction-list">{% for item in predictions %}<div class="prediction"><div class="prediction-heading"><strong>{{ item.label|replace('_',' ') }}</strong><span>{{ item.score }}%</span></div><div class="score-track"><span style="width: {{ [item.score, 100]|min }}%"></span></div></div>{% endfor %}</div>
+<p class="disclaimer">Scores are raw model scores, not calibrated probabilities. A high score does not confirm disease. The model was trained on a limited dataset and may not generalize to real farm conditions or unsupported crops.</p>
+{% else %}<span class="status status-warning">AI analysis not completed</span><h2>Photo uploaded successfully</h2><p>{{ analysis_error or "The model could not analyse this image." }}</p><p class="muted">The upload itself worked. The AI model needs attention; no disease result has been generated.</p>{% endif %}
+<p class="expert-note"><strong>Next step:</strong> Show the plant and this report to a qualified agriculture officer before deciding any crop-protection action.</p><a class="button" href="{{ url_for('detect') }}">Analyse another photo</a></div></section>{% endblock %}

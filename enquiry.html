@@ -1,0 +1,4 @@
+{% extends "base.html" %}{% block title %}Farmer Enquiry | Krishi Mitra{% endblock %}{% block content %}
+<section class="page-heading"><span class="eyebrow">FARMER SUPPORT</span><h1>Send an enquiry</h1><p>Submit a question about products or an agricultural outlet.</p></section>
+<form class="form-card" method="post"><label>Your name</label><input name="farmer_name" required><label>Contact number</label><input name="phone" required><label>Related outlet (optional)</label><select name="outlet_id"><option value="">No specific outlet</option>{% for outlet in outlets %}<option value="{{ outlet.id }}">{{ outlet.name }} — {{ outlet.city }}</option>{% endfor %}</select><label>Your enquiry</label><textarea name="message" rows="4" required></textarea><button class="button">Submit enquiry</button></form>
+<p class="disclaimer">This classroom demo stores enquiries in a local SQLite database. It does not send SMS, WhatsApp, or email notifications.</p>{% endblock %}

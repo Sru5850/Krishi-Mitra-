@@ -1,0 +1,3 @@
+ {% extends "base.html" %}{% block title %}Outlet Owner Dashboard | Krishi Mitra{% endblock %}{% block content %}
+<section class="page-heading"><span class="eyebrow">OUTLET OWNER PORTAL</span><h1>Welcome, {{ user.name }}</h1><p>View your outlet listing and its review status.</p></section>
+<div class="form-card">{% if outlet %}<h2>{{ outlet.name }}</h2><p>{{ outlet.address }}, {{ outlet.city }}</p><p>Contact: {{ outlet.phone }}</p><p>Products/services: {{ outlet.products }}</p><p><strong>Approval status: {{ outlet.status|title }}</strong></p>{% else %}<p>No outlet profile is linked to this account.</p>{% endif %}<p>Only approved outlets appear in the public directory.</p></div>{% endblock %}
