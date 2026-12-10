@@ -1,14 +1,1 @@
-{% extends "base.html" %}{% block title %}Krishi Mitra | Farmer Assistance{% endblock %}{% block content %}
-<section class="hero"><div><span class="eyebrow">SMART FARMING • FARMER ASSISTANCE</span>
-<h1>Better information<br><em>for healthier crops.</em></h1>
-<p>Krishi Mitra brings crop-care guidance, experimental leaf-image classification, agricultural outlet discovery and farmer enquiries together in one simple place.</p>
-<div class="hero-actions"><a class="button" href="{{ url_for('detect') }}">Try leaf analysis</a><a class="button secondary" href="{{ url_for('guidance') }}">Explore guidance</a></div>
-<div class="hero-note">Student project prototype · AI estimates must be checked by an agriculture expert</div></div><div class="hero-art"><div class="sun"></div><div class="plant">🌱</div><div class="hero-caption">Grow knowledge.<br>Support every harvest.</div></div></section>
-<section class="section-intro"><span class="eyebrow">EXPLORE KRISHI MITRA</span><h2>Useful tools for everyday farming</h2><p>Choose a service to get started.</p></section>
-<section class="cards">
-<article class="card"><div class="icon">📷</div><h3>Leaf disease analysis</h3><p>Upload a clear leaf photo for an experimental AI classification across supported crop classes.</p><a href="{{ url_for('detect') }}">Analyse a leaf →</a></article>
-<article class="card"><div class="icon">🌿</div><h3>Farmer guidance</h3><p>Read general crop-care, observation and field-management information.</p><a href="{{ url_for('guidance') }}">Read guidance →</a></article>
-<article class="card"><div class="icon">🏪</div><h3>Agricultural outlets</h3><p>Search approved outlet listings. New outlet listings appear after admin review.</p><a href="{{ url_for('outlets') }}">Browse outlets →</a></article>
-<article class="card"><div class="icon">🧺</div><h3>Farm products</h3><p>Explore general product categories and learn what to ask a local supplier.</p><a href="{{ url_for('products') }}">View products →</a></article>
-</section><div class="disclaimer"><strong>Important:</strong> AI output is an educational estimate, not a diagnosis. It may be wrong on field photos or unsupported crops. Do not choose crop-protection products based only on this result.</div>
-{% endblock %}
+
